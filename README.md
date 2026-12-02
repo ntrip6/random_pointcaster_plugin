@@ -42,47 +42,16 @@ between them.
 | `MinDistance` | Decimal | Minimum-distance setting in metres |
 | `Mode` | Text (10) | `count` or `density` |
 
-All run-level values are shared by every point from the same operation. Use
-`RunID` to group points from a run; `RunName` is a readable label rather than a
-unique identifier. Point names do not include a timestamp, and the **layer**
-name is always `Sample Points`.
-`RunSamplingPct` describes each point's source feature and may differ between
-features in the same run. Existing percentages are not changed.
-Long feature names are shortened as needed to fit the `Name` and `RunName`
-fields while preserving the sample number and run timestamp, respectively.
-Sample numbers restart for each feature and use at least two digits. Their width
-is based on the total number of points actually generated across the run:
-for example, `01` for 99 points, `001` for 100, and `0001` for 1,000.
-Existing point names are not changed.
-Existing `RunName` values are not changed.
-Existing `RunNumber`, `RunCreated`, and `Requested` fields are ignored and
-may be retained when upgrading. Existing values are not removed; new points
-leave these legacy fields unset. Existing GeoPackages are not altered.
-
-The feature name is read from the first non-empty field called `Name`, `Label`
-or `Title` (case-insensitive, in that order). If none exists, `Polygon <FID>`
-or `Line <FID>` is used. Without a selection, the name is `Map extent`.
 
 ## Where the points go, and syncing back to QGIS Desktop
+Random Pointcaster writes to an existing Sample Points layer when available; otherwise it saves a persistent random_pointcaster.gpkg beside the project and reloads it when the plugin reopens the project.
 
-QField persists edits to existing project layers. A plugin-created layer is not automatically added to the saved .qgs/.qgz project definition. Random Pointcaster therefore writes to an existing Sample Points layer when available; otherwise it saves a persistent random_pointcaster.gpkg beside the project and reloads it when the plugin reopens the project.
-
-1. **Project layer (recommended, syncs).** If the project contains a point
-   layer named exactly `Sample Points`, the plugin adds the points directly to
-   it. 
+1. **Project layer.** If the project contains a point layer named exactly `Sample Points` with fields 
+   as described above the plugin adds the points directly to it. 
 2. **Project-folder file (does not automatically sync).** If there is no such
    layer, the plugin creates `random_pointcaster.gpkg` alongside the current
-   project file and appends to it on later runs. It adds the file as
-   `Sample Points` for the current session and reloads it when the project is
-   reopened while the plugin is enabled. An open, saved project and a writable
-   project folder are required; the plugin does not fall back to the app
-   directory. The local fallback warning appears each time until you select
-   **I understand** and press **OK**. This choice is saved in QField's settings
-   on the device and applies across projects.
-
-The project-folder file uses the CRS of the first sampled target when it is
-created. Later points are reprojected to the existing layer's CRS when needed.
-
+   project file and appends to it on later runs.
+   
 ### Exporting project-folder points
 
 QField's **Compress project and send to...** action archives the project folder,
