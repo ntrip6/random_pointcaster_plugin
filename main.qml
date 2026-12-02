@@ -774,7 +774,7 @@ Item {
     log("No selected polygon or line found")
     mainWindow.displayToast(lastError
         ? qsTr("Random Pointcaster: %1 (using map extent)").arg(lastError)
-        : qsTr("Random Pointcaster: no polygon or line found, using map extent"))
+        : qsTr("Random Pointcaster: no polygon or line selected, using map extent"))
     let settings = mapCanvas.mapSettings
     let extent = settings.visibleExtent
     let x1 = get(extent, "xMinimum")
